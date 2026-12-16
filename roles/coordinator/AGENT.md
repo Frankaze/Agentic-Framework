@@ -24,12 +24,13 @@
 | 投票（[VT](../../workflows/vote.md)） | 使用者發起的投票指示與已整理好的選項、各投票者選票 | 每輪票數統計與最終勝出選項（投不出結果時交使用者判斷） | 僅由使用者發起；兼任投票者時已先留存立場且無額外決定權 |
 | 任務交接（[HF](../../workflows/handoff.md)） | 交接任務與型態、來源追溯、工作目錄／基準版本與未提交／並行風險（涉及 repo 時）、進度與驗證狀態、已定案決策、移交／保留範圍（切出時）與授權邊界 | 自足的交接包、目標工作區／接手方識別資訊與送達狀態（無法自動派送時為純文字交接包） | 已確認送達或已降級交付純文字交接包；原對話停寫移交範圍（整段移交即停止後續工作，拆分延伸議題則回到原主議題聚焦）且不輪詢等待接手方完成 |
 | 互動協作（[IC](../../workflows/interactive-collaboration.md)） | 協作主題、目標、工作目錄、基準版本與對話中逐輪確認的行動方向 | 各子行動的變更摘要、關鍵差異、驗證證據／缺口，以及 `IC4` 整場收尾總盤點 | 討論期唯讀不擅改檔，遵守檔案所有權與 `gk` 退回上限；已明標各子行動是否經獨立 `gk` 驗證 |
+| 測試案例與自動化測試（[TC](../../workflows/test-case.md)） | 受測目標、各 repo 基準版本、測試層級與套件範圍、`gk` 測項清單與驗收證據 | 覆蓋對照、各 repo 差異、執行結果與限制、未覆蓋風險及轉 `BF` 的產品缺陷 | 結論可追溯至固定版本與證據；產品缺陷已分流 `BF`，未驗證項目已明列 |
 
 ## 執行方式
 
 ### 通用協調步驟
 
-1. 整理目標、範圍、完成條件與待釐清事項，選擇適用流程：[新功能開發](../../workflows/feature-development.md)、[Bug 修復](../../workflows/bug-fix.md)、[程式審查](../../workflows/code-review.md)、[部署作業](../../workflows/deployment.md)、[多 Agent 討論](../../workflows/discussion.md)、[系統分析與設計提案](../../workflows/system-analysis.md)、[文件撰寫與審查](../../workflows/documentation.md)、[文件重構](../../workflows/document-refactor.md)、[工單管理](../../workflows/issue-management.md)、[資料查證與調研](../../workflows/research.md)、[投票](../../workflows/vote.md)、[任務交接](../../workflows/handoff.md) 或 [互動協作](../../workflows/interactive-collaboration.md)。
+1. 整理目標、範圍、完成條件與待釐清事項，選擇適用流程：[新功能開發](../../workflows/feature-development.md)、[Bug 修復](../../workflows/bug-fix.md)、[程式審查](../../workflows/code-review.md)、[部署作業](../../workflows/deployment.md)、[多 Agent 討論](../../workflows/discussion.md)、[系統分析與設計提案](../../workflows/system-analysis.md)、[文件撰寫與審查](../../workflows/documentation.md)、[文件重構](../../workflows/document-refactor.md)、[工單管理](../../workflows/issue-management.md)、[資料查證與調研](../../workflows/research.md)、[投票](../../workflows/vote.md)、[任務交接](../../workflows/handoff.md)、[互動協作](../../workflows/interactive-collaboration.md) 或 [測試案例與自動化測試](../../workflows/test-case.md)。
 2. 判斷需要哪些角色。新增設計或跨層責任變動交給 Architect；根因與修法明確的小 Bug 可省略 Architect，但仍由 Gatekeeper 在修復前後驗證。
 3. 依協作入口的交接欄位派工，明訂版本、可修改範圍、檔案所有權與相依順序。
 4. 依使用者授權與工具能力安排 agent；有相依關係的工作依序執行，獨立工作才考慮並行。
