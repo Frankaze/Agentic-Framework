@@ -49,6 +49,8 @@ Use the two-letter codes in conversations and handoffs, and include relative pat
 - [Issue management](workflows/issue-management.md) (`IM`) — Tool-independent issue creation and workflow event status synchronization.
 - [Research and fact-checking](workflows/research.md) (`RS`) — Read-only external or internal research by one or more `ex` agents (with independent `gk` source verification on key conflicts or suspected hallucinations), delivering a sourced report.
 - [Voting](workflows/vote.md) (`VT`) — User-initiated multi-agent voting when options are ready and the user has no preference.
+- [Handoff](workflows/handoff.md) (`HF`) — Package current state, uncommitted-change protections, and authorization boundaries to hand off ongoing work or spun-off topics from any role to another thread or agent (same or different AI, same or different role) without polling for completion.
+- [Interactive collaboration](workflows/interactive-collaboration.md) (`IC`) — Ongoing conversation between the user and `cd` with on-demand sub-action dispatch to appropriate roles, bringing results and diffs back to the main conversation until session wrap-up.
 
 Workflow steps are identified by `<workflow code><step number>` (for example `BF2`, `SA4`, `RS3`). When adding a new workflow, pick an unused two-letter code and register it above.
 
