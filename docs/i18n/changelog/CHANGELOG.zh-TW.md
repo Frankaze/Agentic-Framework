@@ -8,6 +8,18 @@
 
 ## [尚未發布]
 
+## [0.1.0] - 2026-12-31
+
+### 新增
+
+- [`bots/README.md`](../../../bots/README.md) 公開 Bot 契約與三級靜態授權模型，並收錄 7 份內建 Bot 範本與 `512×512` 頭像（`chief-bot-officer`、`product-manager`、`customer-support`、`infrastructure`、`technical-advisor`、`internal-auditor`、`marketing`）。
+- [視覺提案流程](../../../workflows/visual-proposal.md)（`VP`），涵蓋多案並行提案、風格定錨、批次產出、單張局部返修與必要時的獨立 `gk` 核對。
+
+### 變更
+
+- 擴充 Coordinator（`cd`）、Executor（`ex`）、Gatekeeper（`gk`）與投票流程（`VT`）契約，支援依靜態授權表由 Bot 代理發起流程與投票，以及 `VP` 視覺資產交付。
+- 將各角色契約、工作流程與雙語 README 中的工具用語一般化（改以選用程式碼索引工具取代單指 CodeGraph，並統一「對話／分頁」與隔離工作區表述）。
+
 ## [0.0.0] - 2026-12-22
 
 ### 新增
@@ -20,5 +32,6 @@
 - 跨方案套用指引，區分框架共用內容與各方案專屬的 `## 專案補充` 同步邊界。
 - 雙語 README 入口（`README.md` 與 `docs/i18n/readme/README.zh-TW.md`）、雙語版本歷程（`CHANGELOG.md` 與 `docs/i18n/changelog/CHANGELOG.zh-TW.md`）與 MIT `LICENSE`。
 
-[尚未發布]: https://github.com/Frankaze/Agentic-Framework/compare/prod-afk-core-v0.0.0...HEAD
+[尚未發布]: https://github.com/Frankaze/Agentic-Framework/compare/prod-afk-core-v0.1.0...HEAD
+[0.1.0]: https://github.com/Frankaze/Agentic-Framework/compare/prod-afk-core-v0.0.0...prod-afk-core-v0.1.0
 [0.0.0]: https://github.com/Frankaze/Agentic-Framework/releases/tag/prod-afk-core-v0.0.0

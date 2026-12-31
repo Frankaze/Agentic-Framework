@@ -2,7 +2,7 @@
 
 [English](../../../README.md) · 繁體中文
 
-版本：[v0.0.0](https://github.com/Frankaze/Agentic-Framework/releases/tag/prod-afk-core-v0.0.0) · [版本歷程](../changelog/CHANGELOG.zh-TW.md) · [MIT License](../../../LICENSE)
+版本：[v0.1.0](https://github.com/Frankaze/Agentic-Framework/releases/tag/prod-afk-core-v0.1.0) · [版本歷程](../changelog/CHANGELOG.zh-TW.md) · [MIT License](../../../LICENSE)
 
 可重用的多 Agent 角色契約、工作流程與技能框架，用於結構化的軟體開發與跨 Agent 協作。
 
@@ -12,6 +12,7 @@
 
 - `roles/` — 角色契約（`AGENT.md`），定義各角色的職責、邊界、必要輸入、交付內容與完成條件。
 - `workflows/` — 可重複使用的跨角色工作流程，以兩字母簡碼識別（例如 `FD`、`BF`、`CR`、`RS`、`VT`）。
+- [`bots/`](../../../bots/README.md) — Bot（使用者的代理人）的公開契約模型，定義身分定位、靜態授權等級、執行模式與安全護欄。
 - `docs/i18n/` — 多語系翻譯檔案（繁體中文 `readme/README.zh-TW.md`、`changelog/CHANGELOG.zh-TW.md`）。
 
 ## 套用到目標方案
@@ -22,8 +23,13 @@
    - 專案規範、文件索引及架構說明連結
    - 常用檢查命令、驗證環境及限制
    - 專案管理工具與規範（[工單管理](../../../workflows/issue-management.md)使用）
-   - 預設討論成員（[多 Agent 討論](../../../workflows/discussion.md)、[系統分析與設計提案](../../../workflows/system-analysis.md)、[資料查證與調研](../../../workflows/research.md)多方查證、[投票](../../../workflows/vote.md)未指定時）
+   - 預設討論成員（[多 Agent 討論](../../../workflows/discussion.md)、[系統分析與設計提案](../../../workflows/system-analysis.md)、[資料查證與調研](../../../workflows/research.md)多方查證、[視覺提案](../../../workflows/visual-proposal.md)多案並行、[投票](../../../workflows/vote.md)未指定時）
+   - 跨方案工作區層級 `bots/README.md` 的位置或參考入口（使用 Bot 代理發起工作時）
 3. 各角色與流程文件中，「專案補充」以外的段落為共用內容，與本方案保持一致；目標方案的專屬規則只寫在各檔最後的 `## 專案補充`。
+
+角色與流程提到的程式碼索引工具（任何可加速 Agent 瀏覽程式碼與追蹤呼叫路徑的索引工具，包含但不限於 CodeGraph）為可選的加速工具，未安裝時略過即可，不影響流程運作。
+
+`bots/` 屬於每位使用者的跨方案工作區層級，只採用一份，不逐方案複製到各 repository 的 `agents/`。本方案只收錄公開契約，啟用設定與靜態授權表存於使用者的私人設定；clone 本方案不產生任何授權。詳見 [bots/README.md](../../../bots/README.md)。
 
 ## 角色
 
@@ -50,10 +56,11 @@
 - [文件重構](../../../workflows/document-refactor.md)（`DR`）：不改有效規則語意下的跨檔合併、拆分、索引與讀取路由重構
 - [工單管理](../../../workflows/issue-management.md)（`IM`）：到專案管理工具開單，以及其他流程依事件更新工單狀態；不綁特定工具
 - [資料查證與調研](../../../workflows/research.md)（`RS`）：由一或多位 `ex` 唯讀收集外部或內部資料、查證事實與數據（關鍵衝突或疑似幻覺時由獨立 `gk` 複核），交付附來源與條件的查證報告
-- [投票](../../../workflows/vote.md)（`VT`）：選項已整理好、使用者沒有偏好時由多個 agent 表決，只產出選擇結果；只由使用者發起
+- [投票](../../../workflows/vote.md)（`VT`）：選項已整理好、使用者沒有偏好時由多個 agent 表決，只產出選擇結果；由使用者發起，或由使用者依 [bots/README.md](../../../bots/README.md) 靜態授權表授權的 Bot 代理發起
 - [任務交接](../../../workflows/handoff.md)（`HF`）：由任一角色盤點現況、封裝交接包與未提交／並行保護提醒並派送給另一個對話或 Agent（可同 AI 換討論串降噪／聚焦主議題，或跨 AI／跨角色如 `ar → cd`），確認送達後即停止處理已移交項目，不等待接手方完成
 - [互動協作](../../../workflows/interactive-collaboration.md)（`IC`）：使用者與 `cd` 持續對話探索，收斂出具體行動時由 `cd` 即時派工給對應角色執行並將結果與差異帶回主對話，直到收尾總盤點
 - [測試案例與自動化測試](../../../workflows/test-case.md)（`TC`）：以測試資產或驗證證據本身為交付物時，由 `gk` 設計測項（遇複雜框架或邊界不清時經 `cd` 向 `ar` 釐清）、`pg` 實作自動化測試並由 `gk` 審查與驗收；同時作為跨流程共用的分層（`Unit`/`Integration`/`E2E`/`Stress`）、標籤（`Smoke`/`Regression`）與 Case ID 編碼單一來源
+- [視覺提案](../../../workflows/visual-proposal.md)（`VP`）：由多位 `ex` 並行提出視覺方案，經使用者評選與風格定錨後，依選定風格批次產出與局部返修（可跨工具／跨 Agent 接力），並依本次專屬需求檢核交付（必要時由獨立 `gk` 核對）
 
 流程步驟以「兩字母流程簡碼＋編號」標示，例如 `BF2`、`SA4`、`RS3`。新增流程時選用未使用的簡碼，並登記在上方清單。
 
@@ -67,7 +74,7 @@
 - 派工提供任務識別、目標、驗收條件或審查依據、工作目錄、基準版本、待驗證差異、可修改範圍與依據。
 - 回報沿用任務識別，列出變更、檢查命令與結果、未驗證項目及待決事項。
 - 不同角色並行寫入時先分配檔案所有權。待審查內容修改後，由 Gatekeeper 重新核對受影響範圍。
-- Agent 啟動、Git 提交、推送與環境操作依當次授權執行。
+- Agent 啟動、Git 提交、推送與環境操作依當次授權執行。真人明文簽署的靜態授權表，在其列明的範圍內亦視為授權（詳見 [bots/README.md](../../../bots/README.md)）。
 
 ## 授權
 

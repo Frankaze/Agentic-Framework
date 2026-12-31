@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
+### Added
+
+- Public bot contract model and static three-tier authorization framework under [`bots/README.md`](bots/README.md), with seven built-in bot templates and `512×512` avatars (`chief-bot-officer`, `product-manager`, `customer-support`, `infrastructure`, `technical-advisor`, `internal-auditor`, and `marketing`).
+- [Visual proposal](workflows/visual-proposal.md) (`VP`) workflow for parallel visual proposals, style anchoring, batch production, single-image rework, and optional independent `gk` verification.
+
+### Changed
+
+- Extended Coordinator (`cd`), Executor (`ex`), Gatekeeper (`gk`), and Voting (`VT`) contracts to support bot-initiated workflows under static authorization tables and `VP` deliverables.
+- Generalized tool-specific references across roles, workflows, and bilingual READMEs (optional code indexing tools instead of naming CodeGraph alone, and tool-neutral conversation/tab and isolated-workspace wording).
+
 ## [0.0.0] - 2026-12-22
 
 ### Added
@@ -20,5 +32,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Cross-repository adoption guidelines separating shared framework content from project-specific additions (`## 專案補充`).
 - Bilingual README entry points (`README.md` and `docs/i18n/readme/README.zh-TW.md`), bilingual changelog (`CHANGELOG.md` and `docs/i18n/changelog/CHANGELOG.zh-TW.md`), and MIT `LICENSE`.
 
-[Unreleased]: https://github.com/Frankaze/Agentic-Framework/compare/prod-afk-core-v0.0.0...HEAD
+[Unreleased]: https://github.com/Frankaze/Agentic-Framework/compare/prod-afk-core-v0.1.0...HEAD
+[0.1.0]: https://github.com/Frankaze/Agentic-Framework/compare/prod-afk-core-v0.0.0...prod-afk-core-v0.1.0
 [0.0.0]: https://github.com/Frankaze/Agentic-Framework/releases/tag/prod-afk-core-v0.0.0
